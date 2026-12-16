@@ -1,8 +1,8 @@
 baseURL = "https://ericchung24.github.io/blog/"
-languageCode = "zh-tw"
+locale = "zh-tw"
 title = "EricChung的程式勇者村"
 
-defaultContentLanguage = "zh-tw"
+defaultContentLanguage = "zh-hant-tw"
 
 # zh-tw 建議開 true，摘要/字數計算比較正常
 hasCJKLanguage = true

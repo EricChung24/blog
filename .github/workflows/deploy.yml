@@ -13,29 +13,46 @@ jobs:
         permissions:
             contents: write
 
+        env:
+            # Stack v4 needs Hugo 0.157+, Go (Hugo Modules) and Dart Sass.
+            HUGO_VERSION: 0.172.3
+            DART_SASS_VERSION: 1.108.2
+            GO_VERSION: 1.27.4
+
         steps:
             - uses: actions/checkout@v4
               with:
                   fetch-depth: 0
 
-            - name: Cache Hugo resources
-              uses: actions/cache@v4
-              env:
-                  cache-name: cache-hugo-resources
+            - name: Setup Go
+              uses: actions/setup-go@v5
               with:
-                  path: resources
-                  key: ${{ env.cache-name }}
+                  go-version: ${{ env.GO_VERSION }}
+                  cache: false
+
+            - name: Install Dart Sass
+              run: |
+                  curl -sLJO "https://github.com/sass/dart-sass/releases/download/${DART_SASS_VERSION}/dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz"
+                  mkdir -p "${HOME}/.local"
+                  tar -C "${HOME}/.local" -xf "dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz"
+                  echo "${HOME}/.local/dart-sass" >> "${GITHUB_PATH}"
 
             - name: Setup Hugo
               run: |
-                  HUGO_VERSION=$(curl -s https://api.github.com/repos/gohugoio/hugo/releases/latest | jq -r '.tag_name')
-                  wget -q "https://github.com/gohugoio/hugo/releases/download/${HUGO_VERSION}/hugo_extended_${HUGO_VERSION#v}_linux-amd64.deb" -O /tmp/hugo.deb
+                  wget -q "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_${HUGO_VERSION}_linux-amd64.deb" -O /tmp/hugo.deb
                   sudo dpkg -i /tmp/hugo.deb
+
+            - name: Verify installations
+              run: |
+                  sass --version
+                  go version
+                  hugo version
 
             - name: Build
               run: hugo --minify --gc --buildFuture
 
             - name: Deploy 🚀
+              if: github.event_name == 'push'
               uses: JamesIves/github-pages-deploy-action@v4
               with:
                   branch: gh-pages
