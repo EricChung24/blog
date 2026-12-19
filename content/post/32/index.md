@@ -6,7 +6,15 @@ description: "從找題材、寫稿、用我的聲音配音，到動畫、字幕
 image: "cover.png"
 tags: ["AI Agent", "YouTube", "TTS", "語音複製", "FFmpeg", "自動化"]
 categories: ["工具與工作流"]
+lastmod: 2026-12-19T18:00:00+08:00
 ---
+
+> [!NOTE]
+> **重點摘要**
+>
+> - 這篇是我讓 AI 代理製作 YouTube 頻道「檸檬說AI（LemonTalksAI）」影片的實際流程：找題材、查資料、寫稿、配音、做動畫、加字幕到驗收都由代理執行，我負責定方向、看成品、給意見。
+> - AI 代理不是一鍵生影片，品質來自一次次回饋與修正，代理會把每條意見記成規則、下一支直接照做。
+> - 配音用可商用（Apache-2.0）的 BreezyVoice，再用 Whisper 語音辨識逐句挑出念得最準的版本；驗收一定要從最後輸出的影片抽畫面檢查。
 
 我最近開了一個 YouTube 頻道：**檸檬說AI（LemonTalksAI）**。
 

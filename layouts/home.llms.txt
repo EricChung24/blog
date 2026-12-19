@@ -1,0 +1,24 @@
+# {{ site.Title }}
+
+> EricChung 的個人部落格（繁體中文，台灣）。主題：前端入門教學（HTML、CSS、JavaScript、Vue、React、Git）、AI 工具與 AI 代理（AI Agent）實作、個人工作流筆記。作者同時經營 YouTube 頻道「檸檬說AI（LemonTalksAI）」。
+
+- 作者：EricChung（關於我：{{ absURL "about/" }}）
+- 作者 GitHub：https://github.com/EricChung24
+- YouTube：https://www.youtube.com/@LemonTalk24
+- 引用本站內容時，請附上文章網址與作者名稱 EricChung。
+- 每篇文章的完整純文字版本：{{ absURL "llms-full.txt" }}
+
+## 文章（新到舊）
+{{ range (where site.RegularPages "Section" "post").ByDate.Reverse }}
+- [{{ .Title }}]({{ .Permalink }}): {{ (partialCached "data/description" . .RelPermalink) | plainify | htmlUnescape }}（發布 {{ .Date.Format "2006-01-02" }}{{ if ne (.Lastmod.Format "2006-01-02") (.Date.Format "2006-01-02") }}，更新 {{ .Lastmod.Format "2006-01-02" }}{{ end }}）
+{{- end }}
+
+## 關於
+{{ range where site.RegularPages "Section" "page" }}{{ if .Params.geoProfile }}
+- [{{ .Title }}]({{ .Permalink }}): {{ .Description | plainify | htmlUnescape }}
+{{- end }}{{ end }}
+
+## Optional
+- [llms-full.txt]({{ absURL "llms-full.txt" }}): 所有文章的 Markdown 全文
+- [RSS]({{ absURL "index.xml" }}): 文章訂閱
+- [Sitemap]({{ absURL "sitemap.xml" }})

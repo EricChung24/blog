@@ -1,0 +1,15 @@
+# {{ site.Title }}（全文版）
+
+> EricChung 的個人部落格所有文章的 Markdown 原文，供 AI 工具與代理閱讀。引用時請附上各篇原始網址與作者名稱 EricChung。
+{{ range (where site.RegularPages "Section" "post").ByDate.Reverse }}
+---
+
+## {{ .Title }}
+
+- 網址：{{ .Permalink }}
+- 作者：EricChung
+- 發布：{{ .Date.Format "2006-01-02" }}；最後更新：{{ .Lastmod.Format "2006-01-02" }}
+- 摘要：{{ (partialCached "data/description" . .RelPermalink) | plainify | htmlUnescape }}
+
+{{ .RawContent }}
+{{ end }}

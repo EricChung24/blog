@@ -1,5 +1,5 @@
 baseURL = "https://ericchung24.github.io/blog/"
-locale = "zh-tw"
+locale = "zh-Hant-TW"
 title = "EricChung的程式勇者村"
 
 defaultContentLanguage = "zh-hant-tw"
@@ -9,3 +9,19 @@ hasCJKLanguage = true
 
 [pagination]
 pagerSize = 5
+
+# GEO: llms.txt / llms-full.txt (AI 讀的網站目錄與全文，見 layouts/home.llms*.txt)
+[outputs]
+home = ["html", "rss", "llms", "llmsfull"]
+
+[outputFormats.llms]
+baseName = "llms"
+mediaType = "text/plain"
+isPlainText = true
+notAlternative = true
+
+[outputFormats.llmsfull]
+baseName = "llms-full"
+mediaType = "text/plain"
+isPlainText = true
+notAlternative = true

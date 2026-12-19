@@ -148,3 +148,16 @@ clientSecret = ""
 [comments.cusdis]
 host = ""
 id = ""
+
+## GEO / 結構化資料（layouts/_partials/geo-jsonld.html 使用）
+[geo]
+authorName = "EricChung"
+authorAlternateName = "Eric Chung"
+jobTitle = "AI Python 應用工程師（資策會培訓中）"
+aboutPath = "about/"
+sameAs = [
+  "https://github.com/EricChung24",
+  "https://www.youtube.com/channel/UCTCQWuoqw5S-EyOfOmefzgw",
+  "https://www.youtube.com/@LemonTalk24",
+  "https://instagram.com/ericchung1024",
+]

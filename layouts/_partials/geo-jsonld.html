@@ -1,0 +1,32 @@
+{{- /* GEO: schema.org JSON-LD (WebSite + Person on every page; BlogPosting + BreadcrumbList on posts; ProfilePage on the about page) */ -}}
+{{- $geo := site.Params.geo -}}
+{{- $home := site.Home.Permalink -}}
+{{- $personID := printf "%s#person" $home -}}
+{{- $websiteID := printf "%s#website" $home -}}
+{{- $person := dict "@type" "Person" "@id" $personID "name" $geo.authorName "alternateName" $geo.authorAlternateName "url" (absURL $geo.aboutPath) "jobTitle" $geo.jobTitle "sameAs" $geo.sameAs -}}
+{{- with resources.Get "img/avatar.png" -}}{{- $person = merge $person (dict "image" .Permalink) -}}{{- end -}}
+{{- $website := dict "@type" "WebSite" "@id" $websiteID "url" $home "name" site.Title "inLanguage" "zh-Hant-TW" "author" (dict "@id" $personID) "publisher" (dict "@id" $personID) -}}
+{{- with site.Params.sidebar.subtitle -}}{{- $website = merge $website (dict "description" .) -}}{{- end -}}
+{{- $graph := slice $website $person -}}
+{{- if and .IsPage (eq .Section "post") -}}
+  {{- $desc := partialCached "data/description" . .RelPermalink -}}
+  {{- $article := dict "@type" "BlogPosting" "@id" (printf "%s#article" .Permalink) "mainEntityOfPage" .Permalink "url" .Permalink "headline" .Title "description" $desc "datePublished" (.Date.Format "2006-01-02T15:04:05-07:00") "dateModified" (.Lastmod.Format "2006-01-02T15:04:05-07:00") "inLanguage" "zh-Hant-TW" "author" (dict "@id" $personID) "publisher" (dict "@id" $personID) "isPartOf" (dict "@id" $websiteID) "wordCount" .WordCount -}}
+  {{- with .Params.tags -}}{{- $article = merge $article (dict "keywords" (delimit . ", ")) -}}{{- end -}}
+  {{- $img := "" -}}
+  {{- with .Params.image -}}
+    {{- if or (hasPrefix . "http://") (hasPrefix . "https://") -}}{{- $img = . -}}
+    {{- else -}}{{- with $.Resources.Get . -}}{{- $img = .Permalink -}}{{- end -}}{{- end -}}
+  {{- end -}}
+  {{- if not $img -}}{{- with $person.image -}}{{- $img = . -}}{{- end -}}{{- end -}}
+  {{- with $img -}}{{- $article = merge $article (dict "image" (slice .)) -}}{{- end -}}
+  {{- $crumbs := slice (dict "@type" "ListItem" "position" 1 "name" site.Title "item" $home) -}}
+  {{- $pos := 2 -}}
+  {{- with .GetTerms "categories" -}}{{- with index . 0 -}}
+    {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" 2 "name" .LinkTitle "item" .Permalink) -}}{{- $pos = 3 -}}
+  {{- end -}}{{- end -}}
+  {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" $pos "name" .Title "item" .Permalink) -}}
+  {{- $graph = $graph | append $article (dict "@type" "BreadcrumbList" "@id" (printf "%s#breadcrumb" .Permalink) "itemListElement" $crumbs) -}}
+{{- else if .Params.geoProfile -}}
+  {{- $graph = $graph | append (dict "@type" "ProfilePage" "@id" (printf "%s#profile" .Permalink) "url" .Permalink "name" .Title "inLanguage" "zh-Hant-TW" "mainEntity" (dict "@id" $personID) "isPartOf" (dict "@id" $websiteID)) -}}
+{{- end -}}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}</script>

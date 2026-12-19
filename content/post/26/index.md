@@ -6,7 +6,15 @@ description: "跑在你自己電腦上的開源 AI Agent，會收信、寫 code�
 image: "https://image.blocktempo.com/2026/03/f5d227bc122c1ba58f427c78f7b875d0-750x375.png"
 tags: ["OpenClaw", "AI Agent", "開源工具", "自動化", "隱私"]
 categories: ["工具與工作流"]
+lastmod: 2026-12-19T18:00:00+08:00
 ---
+
+> [!NOTE]
+> **重點摘要**
+>
+> - OpenClaw 是 Peter Steinberger 在 2025 年推出的開源 AI 助理，跑在你自己的電腦上，可以接 LINE、Telegram、Gmail 等服務、在本機累積長期記憶，還能自己寫擴充套件（skill）。
+> - 跟雲端執行的 Manus 相比，它要自己安裝設定，但記憶與資料留在本機，也能接 Ollama 本地模型離線使用（能力會比較弱）。
+> - 它能跑 script 和 shell 指令，所以重要操作要先確認、不要給 root 權限；呼叫 Claude／GPT 時，對話內容仍會送到雲端。
 
 如果 Manus 是跑在別人家雲端的 AI 員工，那 **[OpenClaw](https://openclaw.ai)** 就是**住在你自己電腦裡**的那一個。
 

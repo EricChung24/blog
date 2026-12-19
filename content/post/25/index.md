@@ -6,7 +6,15 @@ description: "不是聊天機器人，而是會自己開瀏覽器、寫 code、�
 image: "https://files.manuscdn.com/assets/dashboard/materials/2025/12/15/cdfc0adf32479d5715866796f170441a34b6c8d6f0ffa14fcdae56c127a5df45.webp"
 tags: ["Manus", "AI Agent", "自動化", "AI 工具"]
 categories: ["工具與工作流"]
+lastmod: 2026-12-19T18:00:00+08:00
 ---
+
+> [!NOTE]
+> **重點摘要**
+>
+> - Manus 是 2025 年 3 月爆紅的通用型 AI Agent：你用自然語言給任務，它會在雲端虛擬電腦裡自己開瀏覽器、寫程式、查資料，最後交付檔案、報告或網站，過程可以即時觀看。
+> - 跟對話型 AI 的差別是「直接做完、交付成品」，而且可以非同步執行。
+> - 限制：一個任務常要 15–60 分鐘、複雜任務會迷路、需要付費，敏感資料與公司機密不要丟進去。
 
 2025 年 3 月，一個叫 **[Manus](https://manus.im)** 的網站突然在全網爆紅。
 

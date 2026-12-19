@@ -6,7 +6,15 @@ description: "把 PDF、筆記、網頁、YouTube 影片全部丟進去，Notebo
 image: "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/notebookLM_v2_1.width-1000.format-webp.webp"
 tags: ["NotebookLM", "AI 工具", "Google", "學習方法", "知識管理"]
 categories: ["工具與工作流"]
+lastmod: 2026-12-19T18:00:00+08:00
 ---
+
+> [!NOTE]
+> **重點摘要**
+>
+> - NotebookLM 是 Google 的 AI 筆記助手，只根據你上傳的資料（PDF、Google 文件、網頁、YouTube 影片、音訊等）回答，每個回答都附引用來源，方便查證有沒有亂掰。
+> - 三個最強功能：基於來源的問答、自動生成雙主持人 Podcast（Audio Overview）、心智圖。
+> - 免費版每個 notebook 最多 50 個來源；機密資料和客戶個資仍不建議上傳。
 
 你一定遇過這種情境：
 

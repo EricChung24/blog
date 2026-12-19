@@ -6,7 +6,15 @@ description: "Google Stitch 加上 MCP 與 Claude Code，讓 UI 設計不再只�
 image: "https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=1200&q=80"
 tags: ["Google Stitch", "MCP", "Claude Code", "UI設計", "前端", "AI工作流"]
 categories: ["工具與工作流"]
+lastmod: 2026-12-19T18:00:00+08:00
 ---
+
+> [!NOTE]
+> **重點摘要**
+>
+> - Google Stitch 可以從文字需求快速產出 UI 第一版；透過 MCP，Claude Code 能直接讀取 Stitch 專案的設計脈絡（顏色、字體、間距、元件狀態），整理成 `DESIGN.md` 後再實作前端頁面。
+> - 重點不是「AI 幫你畫圖」，而是設計規則、產品脈絡與程式實作可以在同一條工作流裡傳遞。
+> - 建議分階段：先確認 MCP 連線 → 抓設計脈絡 → 先做一頁 → 再擴充；AI 產生的程式碼一樣要跑 lint、typecheck 和測試。
 
 昨天直播示範了 **Google Stitch 串接 Claude Code 的完整流程**。
 
