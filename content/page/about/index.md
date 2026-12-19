@@ -1,7 +1,7 @@
 ---
 title: "關於我"
 slug: "about"
-description: "EricChung：個人接案的 AI 與網頁開發者，目前數位遊牧中。經營這個部落格與 YouTube 頻道「檸檬說AI（LemonTalksAI）」，關注網頁遊戲、AI 代理與影片自動化。"
+description: "EricChung：個人接案的 AI 與網頁開發者，目前數位遊牧中，目標是成為用 AI 導入幫助各種產業的超級 Builder。經營這個部落格與 YouTube 頻道「檸檬說AI（LemonTalksAI）」，關注網頁遊戲、AI 代理與影片自動化。"
 date: 2026-12-19
 geoProfile: true
 comments: false
@@ -14,7 +14,7 @@ menu:
 
 ## 一句話介紹
 
-我是 **EricChung**，目前個人接案，以數位遊牧的方式工作。這個部落格記錄我學習前端、AI 工具與 AI 代理的過程。
+我是 **EricChung**，目前個人接案，以數位遊牧的方式工作。未來想成為一個 **用 AI 導入幫助各種產業的超級 Builder**。這個部落格記錄我學習前端、AI 工具與 AI 代理的過程。
 
 ## 我在做的事
 
