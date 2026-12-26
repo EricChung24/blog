@@ -1,0 +1,17 @@
+# robots.txt for EricChung的程式勇者村
+#
+# 注意：本站放在 https://ericchung24.github.io/blog/ 子路徑。
+# 爬蟲只會讀「網域根目錄」的 https://ericchung24.github.io/robots.txt，
+# 所以這個檔案是政策說明＋給工具看的副本；目前根目錄沒有 robots.txt（404 = 全部允許）。
+#
+# 政策：允許所有搜尋與 AI 答案引擎爬蟲（Googlebot、Bingbot、OAI-SearchBot、
+# ChatGPT-User、PerplexityBot、Perplexity-User、Claude-SearchBot、Claude-User），
+# 也暫時允許訓練用爬蟲（GPTBot、ClaudeBot、Google-Extended、CCBot）。
+# 想拒絕 AI 訓練時，可加上例如：
+#   User-agent: GPTBot
+#   Disallow: /
+
+User-agent: *
+Allow: /
+
+Sitemap: https://ericchung24.github.io/blog/sitemap.xml
